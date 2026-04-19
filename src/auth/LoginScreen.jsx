@@ -58,7 +58,7 @@ const LoginScreen = () => {
       /* ===== REGISTER FLOW ===== */
       if (mode === "register") {
 
-        Alert.alert("Success", "User created successfully 🎉 Please login");
+        Alert.alert("Success", "User created successfully Please login");
 
         setName("");
         setEmail("");
@@ -84,7 +84,7 @@ const LoginScreen = () => {
         setEmail("");
         setPassword("");
 
-        Alert.alert("Success", "Login successful ✅");
+        Alert.alert("Success", "Login successful ");
       }
 
     } catch (error) {

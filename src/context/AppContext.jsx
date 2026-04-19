@@ -72,7 +72,7 @@ export const AppContextProvider = ({ children }) => {
   /* ================= USER AUTH ================= */
   const fetchUser = async () => {
     try {
-      // ✅ 1. check logout flag first
+      //  1. check logout flag first
       const isLoggedOut = await AsyncStorage.getItem("isLoggedOut");
 
       if (isLoggedOut === "true") {
