@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   ScrollView,
   Modal,
+  BackHandler,
 } from "react-native";
 import { useEffect, useState, useCallback } from "react";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
@@ -36,7 +37,29 @@ const CartScreen = () => {
   const [paymentOption] = useState("COD");
   const [loading, setLoading] = useState(false);
 
-  /* ================= CART ITEMS MAP ================= */
+  useEffect(() => {
+    const backHandler = BackHandler.addEventListener(
+      "hardwareBackPress",
+      () => {
+        navigation.reset({
+          index: 0,
+          routes: [{ name: "Main", params: { screen: "Home" } }],
+        });
+        return true;
+      }
+    );
+
+    return () => backHandler.remove();
+  }, [navigation]);
+
+  useEffect(() => {
+    navigation.setOptions({
+      headerLeft: null,
+      headerTitle: "Cart",
+    });
+  }, [navigation]);
+
+  // CART ITEMS MAP
   useEffect(() => {
     if (products.length > 0 && cartItems) {
       const temp = [];
@@ -50,7 +73,7 @@ const CartScreen = () => {
     }
   }, [products, cartItems]);
 
-  /* ================= FETCH ADDRESS ================= */
+  // FETCH ADDRESS
   const fetchAddress = async () => {
     try {
       const { data } = await axios.get("/api/address/get");
@@ -105,7 +128,7 @@ const CartScreen = () => {
     }, [user])
   );
 
-  /* ================= PLACE ORDER ================= */
+  // PLACE ORDER
   const placeOrder = async () => {
     if (!user) {
       return Toast.show({ type: "error", text1: "Please login first" });

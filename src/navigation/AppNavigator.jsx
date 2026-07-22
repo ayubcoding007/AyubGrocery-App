@@ -12,26 +12,15 @@ import AddressScreen from "../screens/AddressScreen";
 import MyOrdersScreen from "../screens/MyOrdersScreen";
 import SingleProductScreen from "../screens/SingleProductScreen";
 import ProductCard from "../components/ProductCard";
+import SplashScreen from "../screens/SplashScreen";
 
 const Stack = createNativeStackNavigator();
 
 const AppNavigator = () => {
-  const { user, loading } = useAppContext(); 
-
+  const { user, loading } = useAppContext();
 
   if (loading) {
-    return (
-      <View
-        style={{
-          flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
-          backgroundColor: "#fff",
-        }}
-      >
-        <ActivityIndicator size="large" />
-      </View>
-    );
+    return <SplashScreen />;
   }
 
   return (
@@ -39,12 +28,10 @@ const AppNavigator = () => {
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {!user ? (
           <Stack.Screen name="Login" component={LoginScreen} />
-        ) : (
+        ) : ( 
           <>
-            {/* Tabs */}
+            {/* Main Tabs */}
             <Stack.Screen name="Main" component={TabNavigator} />
-
-            {/* Stack pages */}
             <Stack.Screen
               name="MyOrders"
               component={MyOrdersScreen}
@@ -80,6 +67,3 @@ const AppNavigator = () => {
 };
 
 export default AppNavigator;
-
-
-
